@@ -1,0 +1,102 @@
+body {
+    background: linear-gradient(135deg, #eaf0ff, #f8faff);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding-bottom: 40px;
+}
+
+.card {
+    border: none;
+    border-radius: 20px;
+    max-width: 950px;
+    margin: auto;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #243b55;
+    font-weight: bold;
+    border-bottom: 3px solid #3498db;
+    padding-bottom: 15px;
+}
+
+h3 {
+    color: #2874a6;
+    font-weight: bold;
+}
+
+.form-label {
+    color: #243b55;
+    font-weight: bold;
+}
+
+.form-control {
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.form-control:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.4);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #243b55, #3498db);
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background: #1b2d42;
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.table thead th {
+    background-color: #243b55;
+    color: white;
+    padding: 12px;
+}
+
+.table td {
+    padding: 10px;
+}
+
+#errorMessage {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+#graceMessage {
+    color: #198754;
+    font-weight: bold;
+}
+
+@media (max-width: 576px) {
+    .card {
+        padding: 15px !important;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    h3 {
+        font-size: 19px;
+    }
+
+    .table {
+        font-size: 11px;
+        table-layout: fixed;
+    }
+
+    .table th,
+    .table td {
+        padding: 7px 3px;
+        overflow-wrap: anywhere;
+    }
+}
