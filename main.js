@@ -1,4 +1,3 @@
-// Get HTML Elements
 const studentForm = document.getElementById("studentForm");
 const studentNameInput = document.getElementById("studentName");
 const studentIdInput = document.getElementById("studentId");
@@ -10,21 +9,10 @@ const graceTable = document.getElementById("graceTable");
 const errorMessage = document.getElementById("errorMessage");
 const graceMessage = document.getElementById("graceMessage");
 
-
-// Students Data
 let students = [
-    { name: "Mona Mohammed", id: "106", average: 45 },
-    { name: "Sally", id: "101", average: 43 },
-    { name: "Shahed", id: "102", average: 70 },
-    { name: "Ahmed", id: "103", average: 48 },
-    { name: "Ali", id: "104", average: 35 },
-    { name: "Hoda", id: "107", average: 55 },
-    { name: "Youssef", id: "108", average: 41 },
-    { name: "Laila", id: "109", average: 85 }
+    { name: "Mona Mohammed", id: "106", average: 45 }
 ];
 
-
-// Add New Student
 studentForm.onsubmit = function(event) {
     event.preventDefault();
 
@@ -59,13 +47,11 @@ studentForm.onsubmit = function(event) {
             throw new Error("Student ID already exists!");
         }
 
-        const student = {
+        students.push({
             name: name,
             id: id,
             average: average
-        };
-
-        students.push(student);
+        });
 
         errorMessage.innerText = "";
         studentForm.reset();
@@ -78,8 +64,6 @@ studentForm.onsubmit = function(event) {
     }
 };
 
-
-// Display All Students
 function displayStudents() {
     studentsTable.innerHTML = "";
 
@@ -96,8 +80,6 @@ function displayStudents() {
     });
 }
 
-
-// Display Students Who Need Grace
 function displayGraceStudents() {
     graceTable.innerHTML = "";
 
@@ -105,30 +87,45 @@ function displayGraceStudents() {
         return student.average >= 40 && student.average <= 49;
     });
 
-    if (strugglingStudents.length === 0) {
+    const studentsAfterGrace = strugglingStudents.map(function(student) {
+        return {
+            name: student.name,
+            id: student.id,
+            oldAverage: student.average,
+            newAverage: Math.min(student.average + 5, 50)
+        };
+    });
+
+    const totalAfterGrace = studentsAfterGrace.reduce(function(total, student) {
+        return total + student.newAverage;
+    }, 0);
+
+    const averageAfterGrace = studentsAfterGrace.length > 0
+        ? totalAfterGrace / studentsAfterGrace.length
+        : 0;
+
+    if (studentsAfterGrace.length === 0) {
         graceMessage.innerText = "No students need grace.";
         return;
     }
 
-    graceMessage.innerText = "";
-
-    strugglingStudents.forEach(function(student) {
-        const newAverage = Math.min(student.average + 5, 50);
-
+    studentsAfterGrace.forEach(function(student) {
         const row = document.createElement("tr");
 
         row.innerHTML = `
             <td>${student.name}</td>
             <td>${student.id}</td>
-            <td>${student.average}</td>
-            <td>${newAverage}</td>
+            <td>${student.oldAverage}</td>
+            <td>${student.newAverage}</td>
         `;
 
         graceTable.appendChild(row);
     });
+
+    graceMessage.innerText =
+        "Total after grace: " + totalAfterGrace +
+        " | Average after grace: " + averageAfterGrace.toFixed(2);
 }
 
-
-// Run Functions
 displayStudents();
 displayGraceStudents();
