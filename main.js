@@ -10,7 +10,10 @@ const errorMessage = document.getElementById("errorMessage");
 const graceMessage = document.getElementById("graceMessage");
 
 let students = [
-    { name: "Mona Mohammed", id: "106", average: 45 }
+    { name: "Mona Mohammed", id: "106", average: 45 },
+    { name: "Shahed", id: "102", average: 70 },
+    { name: "Ahmed", id: "103", average: 48 },
+    { name: "Sally", id: "101", average: 43 }
 ];
 
 studentForm.onsubmit = function(event) {
